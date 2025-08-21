@@ -1,0 +1,52 @@
+public class Locker {
+    // Private PIN for security
+    private String pin;
+
+    // Constructor to initialize the locker with a PIN
+    public Locker(String pin) {
+        this.pin = pin;
+    }
+
+    // Method to open the locker
+    public boolean openLocker(String enteredPin) {
+        if (enteredPin.equals(pin)) {
+            System.out.println("Locker opened successfully!");
+            return true;
+        } else {
+            System.out.println("Incorrect PIN. Access denied!");
+            return false;
+        }
+    }
+
+    // Method to reset the PIN (only if the old PIN is correct)
+    public boolean resetPin(String oldPin, String newPin) {
+        if (oldPin.equals(pin)) {
+            pin = newPin;
+            System.out.println("PIN reset successfully!");
+            return true;
+        } else {
+            System.out.println("Incorrect old PIN. Cannot reset!");
+            return false;
+        }
+    }
+
+    // Main method to test the Locker class
+    public static void main(String[] args) {
+        Locker myLocker = new Locker("1234");
+
+        // Try opening with wrong PIN
+        myLocker.openLocker("0000");
+
+        // Try opening with correct PIN
+        myLocker.openLocker("1234");
+
+        // Try resetting with wrong old PIN
+        myLocker.resetPin("1111", "5678");
+
+        // Reset with correct old PIN
+        myLocker.resetPin("1234", "5678");
+
+        // Open with new PIN
+        myLocker.openLocker("5678");
+    }
+}
